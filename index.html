@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<title>MOODFLIX</title>
+<meta name="description" content="MOODFLIX, a private cinema: a magazine-cover home page, a seven-question box office that prints three film tickets, a private archive that changes style with your director of the month, a film journal, and a weekly film newspaper.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/collage.css">
+</head>
+<body data-page="home">
+<a class="skip" href="#main">Skip to content</a>
+<header id="top">
+  <a class="brand" href="#home" aria-label="MOODFLIX home">MOODFLIX</a>
+  <nav aria-label="Main">
+    <a href="#home"><i>01</i><span class="en">Home</span><span class="zh">首页</span></a>
+    <a href="#discover"><i>02</i><span class="en">Discover</span><span class="zh">发现</span></a>
+    <a href="#my-cinema"><i>03</i><span class="en">My Cinema</span><span class="zh">我的影院</span></a>
+    <a href="#my-diary"><i>04</i><span class="en">My Diary</span><span class="zh">观影日记</span></a>
+    <a href="#weekly-report"><i>05</i><span class="en">Weekly Report</span><span class="zh">每周周报</span></a>
+  </nav>
+  <div class="side"><a href="#about"><span class="en">About</span><span class="zh">关于</span></a><button id="lang" type="button">中文</button></div>
+</header>
+<div id="gate" aria-hidden="true"></div>
+
+<main id="main">
+<!-- 01 HOME: The Cinema Journal -->
+<div id="p-home" class="page" data-art="journal"><div id="home-root"></div></div>
+
+<!-- 02 DISCOVER: The Box Office -->
+<div id="p-discover" class="page" data-art="box" hidden>
+  <section class="office" id="talk" aria-labelledby="bo-h">
+    <img class="bar" src="assets/collage/bar.webp" alt="" aria-hidden="true">
+    <div class="sign"><p class="bo-k"><span class="en">Now selling tonight’s tickets</span><span class="zh">今晚的票正在出售</span></p>
+    <h1 id="bo-h"><span class="en">The Box Office</span><span class="zh">深夜售票厅</span></h1></div>
+    <div class="booth">
+      <div class="window">
+        <div class="glass"><i class="tp"></i>
+          <div class="win-bar"><span class="en">Attendant</span><span class="zh">售票员</span><span id="prog" aria-live="polite"></span></div>
+          <div class="win-prog" aria-hidden="true"><i id="prog-bar"></i></div>
+          <div id="said" aria-live="polite"></div>
+          <p id="ask" class="ask" aria-live="polite"></p>
+          <div id="opts"></div>
+          <div class="win-foot"><button id="back" type="button" class="link" hidden>← <span class="en">Back</span><span class="zh">上一步</span></button><button id="fwd" type="button" class="link" hidden><span class="en">Keep this answer</span><span class="zh">保留这个回答</span> →</button></div>
+          <form id="free"><label class="vh" for="say">Your own words</label><input id="say" maxlength="200" autocomplete="off"><button type="submit"><span class="en">Tell</span><span class="zh">告诉售票员</span></button></form>
+          <p id="hint" role="status"></p>
+        </div>
+        <div class="slot" aria-hidden="true"></div>
+        <div id="ticket" class="ticket" hidden></div>
+      </div>
+      <aside class="rail-box" aria-label="Your answers"><p class="rail-h"><span class="en">Your stubs · tap one to change it</span><span class="zh">你的票根 · 点一张可修改</span></p><div id="rail"></div></aside>
+    </div>
+    <p class="fine"><span class="en">The attendant follows written rules and keywords. It is not an AI chatbot.</span><span class="zh">售票员按固定规则和关键词工作，不是 AI 聊天机器人。</span></p>
+  </section>
+  <section id="results" hidden></section>
+  <section class="shelf"><div class="wrap">
+    <div class="shelf-h"><h2><span class="en">Now playing: the whole shelf</span><span class="zh">放映表：全部馆藏</span></h2><button class="btn gold" id="spin" type="button"><span class="en">Can’t decide? Spin the reel</span><span class="zh">选不出来？转一转胶片</span></button></div>
+    <div id="roulette" hidden></div>
+    <div id="shelf-f"></div><div id="shelf" class="grid"></div>
+  </div></section>
+</div>
+
+<!-- 03 MY CINEMA: The Private Archive (its look follows the director of the month) -->
+<div id="p-my-cinema" class="page" data-art="archive" data-theme="none" hidden>
+  <div class="note-s" id="sample-note-c" hidden><p><span class="en">You are looking at a sample diary, not your own.</span><span class="zh">当前显示的是示例日记，不是你的数据。</span></p><button type="button" data-sample="off"><span class="en">Close sample</span><span class="zh">关闭示例</span></button></div>
+  <div id="cin-root"></div>
+</div>
+
+<!-- 04 MY DIARY: The Film Journal -->
+<div id="p-my-diary" class="page" data-art="filmjournal" hidden>
+  <div class="note-s" id="sample-note-d" hidden><p><span class="en">You are looking at a sample diary, not your own. Adding a film closes it.</span><span class="zh">当前显示的是示例日记，不是你的数据。添加一部电影后会自动关闭。</span></p><button type="button" data-sample="off"><span class="en">Close sample</span><span class="zh">关闭示例</span></button></div>
+  <section class="wrap">
+    <div class="book-top"><div><p class="kicker"><span class="en">Private · not for circulation</span><span class="zh">私人手账 · 不外借</span></p><h1><span class="en">The Film Journal</span><span class="zh">观影手账</span></h1></div><div class="desk" aria-hidden="true"><img class="d-ver" src="assets/collage/vermeer.webp" alt=""><img class="d-pop" src="assets/collage/poppy.webp" alt=""><img class="d-but" src="assets/collage/butterfly.webp" alt=""></div><button class="stub-btn" type="button" data-log=""><span class="en">+ New entry</span><span class="zh">+ 新的记录</span></button></div>
+    <div id="diary-bar" hidden></div>
+    <div id="diary-empty" hidden><div class="blank" aria-hidden="true"><span></span><span></span><span></span></div><div><h2><span class="en">The first frame is still unexposed</span><span class="zh">第一格胶片还没有曝光</span></h2><p><span class="en">Log the last film you watched: the date, a rating, how you felt before and after. Everything stays in this browser.</span><span class="zh">记下你最近看的一部电影：日期、评分、看之前和看之后的心情。所有内容只保存在这个浏览器里。</span></p><div class="row"><button class="btn red" data-log="" type="button"><span class="en">Log a film</span><span class="zh">记一部电影</span></button><button class="btn line dark" data-sample="on" type="button"><span class="en">Open a sample diary</span><span class="zh">打开示例日记</span></button></div></div></div>
+    <div id="entries"></div>
+  </section>
+</div>
+
+<!-- 05 WEEKLY REPORT: The Weekly Review -->
+<div id="p-weekly-report" class="page" data-art="review" hidden>
+  <div class="note-s" id="sample-note-w" hidden><p><span class="en">Sample issue, made from example entries. These are not your statistics.</span><span class="zh">示例周刊，由示例记录生成，不是你的统计数据。</span></p><button type="button" data-sample="off"><span class="en">Close sample</span><span class="zh">关闭示例</span></button></div>
+  <section class="wrap paper">
+    <div class="mast"><img class="m-hl" src="assets/collage/handL.webp" alt="" aria-hidden="true"><img class="m-hr" src="assets/collage/handR.webp" alt="" aria-hidden="true"><span class="m-tk" aria-hidden="true">ADMIT<br>ONE</span><p class="ears"><span>MOODFLIX</span><span class="en">Price: one evening</span><span class="zh">定价：一个晚上</span></p><h1><span class="en">The Weekly Review</span><span class="zh">电影周刊</span></h1><p class="issue" id="issue-line"></p></div>
+    <div id="wk-nav"></div>
+    <div id="wk-empty" hidden><h2 id="wk-empty-t"></h2><p id="wk-empty-p"></p><div class="row"><button class="btn red" data-log="" type="button"><span class="en">Log a film</span><span class="zh">记一部电影</span></button><button class="btn line dark" id="wk-sample" data-sample="on" type="button"><span class="en">See a sample issue</span><span class="zh">看一期示例</span></button></div></div>
+    <div id="mag" hidden></div>
+  </section>
+</div>
+
+<!-- ABOUT -->
+<div id="p-about" class="page" data-art="journal" hidden>
+  <section class="wrap about">
+    <h1><span class="en">About MOODFLIX</span><span class="zh">关于 MOODFLIX</span></h1>
+    <p class="big"><span class="en">Not a test of who you are. A record of the films that kept you company.</span><span class="zh">不是用电影判断你是谁，而是用电影记录你正在经历怎样的生活。</span></p>
+    <div class="cols">
+      <section><h2><span class="en">How a film is scored</span><span class="zh">推荐分数怎么算</span></h2><p><span class="en">Six parts, each 0 to 100, are weighted into a tag-match score. Your time limit and everything you ask to avoid are hard rules: a film that breaks one is never shown. Films in your diary, or recommended in the last 14 days, step aside for others, and the three tickets always come from three different directors.</span><span class="zh">六个维度各 0–100 分，加权得到标签匹配分。时长上限和你选择避开的内容是硬性规则，不符合的电影一律不出现。已看过或 14 天内推荐过的电影会让位给其他影片，三张票一定来自三位不同的导演。</span></p><div class="hb" id="weights"></div></section>
+      <section><h2><span class="en">Director of the Month</span><span class="zh">本月最爱导演</span></h2><p><span class="en">From your diary for that month only: films watched 40%, of those saved 25%, average rating 20%, marked favourite 15%. It needs at least two films by the same director. A tie shows both. A director you choose yourself is labelled as your pick. Past months are kept as they were.</span><span class="zh">只看当月日记：观看数量 40%、其中收藏 25%、平均评分 20%、标为最爱 15%。同一导演至少两部才会产生结果，并列时两位都显示。手动指定的会标注为"你自己选的"。过去的月份会原样保留。</span></p></section>
+      <section><h2><span class="en">What the analysis means</span><span class="zh">分析结果的含义</span></h2><p><span class="en">Personality and weekly readings are about film choices, for fun. They are not a psychological test. The report keeps the moods you recorded apart from anything we infer, and says nothing about a single film.</span><span class="zh">电影人格和每周解读只关乎观影选择，是娱乐性质的，不是心理测试。周报会把你记录的心情和我们的推测分开，只有一部电影时不做推断。</span></p><p><span class="en">Year, director and length are facts. Mood, pace, atmosphere, soundtrack and theme labels are our own editorial tags, and films without a reliable soundtrack note show none.</span><span class="zh">年份、导演、片长为事实信息；情绪、节奏、氛围、配乐和主题为我们自己的编辑标签。没有可靠配乐资料的电影不显示配乐。</span></p></section>
+      <section><h2><span class="en">Your data</span><span class="zh">你的数据</span></h2><p id="counts"></p><p><span class="en">It is stored in this browser only. Clearing browser data deletes it, and it does not sync, so make a backup now and then.</span><span class="zh">数据只保存在当前浏览器。清除浏览器数据会一并删除，也不会同步，请偶尔备份。</span></p><label for="b-text"><span class="en">Backup text</span><span class="zh">备份文本</span></label><textarea id="b-text" rows="3" spellcheck="false"></textarea><div class="row"><button class="btn small" id="b-copy" type="button"><span class="en">Copy backup</span><span class="zh">复制备份</span></button><button class="btn small line dark" id="b-load" type="button"><span class="en">Restore from text</span><span class="zh">从文本恢复</span></button><button class="btn small line dark" id="b-clear" type="button"><span class="en">Delete everything</span><span class="zh">全部删除</span></button></div><p id="b-msg" role="status"></p></section>
+      <section><h2><span class="en">Posters, film data and credits</span><span class="zh">海报、电影资料与致谢</span></h2><p><span class="en">The shelf holds <b id="n-films"></b> films. Every poster is real theatrical artwork, copied from Wikipedia and The Movie Database (TMDB); a few are the version for another country rather than the first local release. The artwork belongs to each film's studio and distributors and is shown here for a non-commercial student project.</span><span class="zh">片库共 <b id="n-films-zh"></b> 部电影。每张都是真实的院线海报，取自维基百科和 TMDB；少数是其他国家或地区的上映版本，不是首映地版本。版权归各片的制片公司和发行方所有，仅用于非商业的课程作业。</span></p><p id="tm-state"></p><p>This product uses the TMDB API but is not endorsed or certified by TMDB. <a href="https://www.themoviedb.org">themoviedb.org</a></p><p><span class="en">The collages are original compositions, with no film stills. They are cut from public-domain works: Mary Cassatt, <i>In the Loge</i> and <i>Reading Le Figaro</i>; Édouard Manet, <i>A Bar at the Folies-Bergère</i>; Johannes Vermeer, <i>A Lady Writing</i>; Berthe Morisot, <i>Woman at Her Toilette</i>; Arkady Rylov, <i>In the Blue Expanse</i>; Hasegawa Tōhaku, <i>Pine Trees</i>; Michelangelo, <i>The Creation of Adam</i>; P.-J. Redouté, <i>Rosa centifolia foliacea</i>; a photochrom of the Hotel Victoria, Interlaken; a marbled endpaper dated 1826.</span><span class="zh">拼贴画均为原创构图，没有使用电影剧照。素材剪自公有领域作品：玛丽·卡萨特《包厢里》《读费加罗报》，马奈《女神游乐厅的吧台》，维米尔《写信的女子》，莫里索《梳妆的女子》，雷洛夫《在蔚蓝的天空中》，长谷川等伯《松林图屏风》，米开朗基罗《创造亚当》，雷杜德的玫瑰，因特拉肯维多利亚酒店的彩色明信片，以及一张 1826 年的大理石纹纸。</span></p>
+<p><span class="en">Photographs from Wikimedia Commons, cropped, recoloured and halftoned:</span><span class="zh">以下照片来自维基共享资源，经过裁剪、调色和网点处理：</span> <a href="https://commons.wikimedia.org/wiki/File:Portland_Street_neon_signs_2015.jpg">Portland Street neon signs</a>, Wpcpey (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>); <a href="https://commons.wikimedia.org/wiki/File:HK_Aquarium_Plaza_Quarry_Bay_Goldfish_b.JPG">Quarry Bay goldfish tank</a>, Konjadewa (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>); <a href="https://commons.wikimedia.org/wiki/File:Gold_fish1.jpg">Gold fish</a>, Lehava.m (CC BY-SA 3.0); <a href="https://commons.wikimedia.org/wiki/File:White_Cumulus_Clouds_against_Blue_Sky_(2).jpg">White cumulus clouds</a>, Lance Vanlewen (CC BY-SA 4.0); <a href="https://commons.wikimedia.org/wiki/File:Spiral_staircase_(5672591581).jpg">Spiral staircase</a>, Krisztina.Konczos (<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>); <a href="https://commons.wikimedia.org/wiki/File:Original_William_Morris's_patterns,_digitally_enhanced_by_rawpixel_00049.jpg">William Morris pattern</a>, rawpixel (CC BY-SA 4.0); <a href="https://commons.wikimedia.org/wiki/File:Vintage_Paper_Texture_(9789792113).jpg">Vintage paper texture</a>, James Puckett (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>). <span class="en">Collage images that contain a share-alike photograph are shared under CC BY-SA 4.0.</span><span class="zh">含有"相同方式共享"照片的拼贴图片，同样以 CC BY-SA 4.0 共享。</span></p>
+<p><span class="en">Fonts</span><span class="zh">字体</span>: Playfair Display, Anton, Limelight, Special Elite, Caveat, Jost, Cormorant Garamond, Familjen Grotesk (SIL OFL). <span class="en">Charts</span><span class="zh">图表</span>: Chart.js (MIT).</p></section>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer><div class="wrap"><p class="brand">MOODFLIX</p><p><span class="en">A film for every version of you.</span><span class="zh">每一个你，都有一部电影。</span></p><p class="r"><a href="#about"><span class="en">About, data and credits</span><span class="zh">关于、数据与致谢</span></a></p></div></footer>
+
+<dialog id="card" aria-label="Film"></dialog>
+<dialog id="logger" aria-label="Diary entry"></dialog>
+<dialog id="sure" aria-labelledby="sure-t"><h2 id="sure-t"><span class="en">Delete everything?</span><span class="zh">删除全部数据？</span></h2><p><span class="en">Your diary, saved films, monthly directors and answers on this device will be gone. This cannot be undone.</span><span class="zh">本机上的日记、收藏、每月导演和问答记录都会消失，无法恢复。</span></p><div class="row"><button class="btn line dark" data-close type="button"><span class="en">Keep my data</span><span class="zh">保留数据</span></button><button class="btn red" id="sure-yes" data-close type="button"><span class="en">Delete everything</span><span class="zh">全部删除</span></button></div></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script src="data/movies.js"></script>
+<script src="js/core.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/profile.js"></script>
+<script src="js/covers.js"></script>
+<script src="js/director.js"></script>
+<script src="js/tmdb.js"></script>
+<script src="js/library.js"></script>
+<script src="js/home.js"></script>
+<script src="js/assistant.js"></script>
+<script src="js/diary.js"></script>
+<script src="js/cinema.js"></script>
+<script src="js/vendor/chart.umd.js"></script>
+<script src="js/report.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
